@@ -7,7 +7,7 @@ import { GoPlus } from "react-icons/go";
 import { useState } from "react";
 import Image from "next/image";
 import UndoButton from "../components/todo/UndoBtn";
-
+import AddModal from "../components/todo/addModal";
 const Todo = () => {
   const [tododata, settododata] = useState([
     { id: 1, text: "Sample Task 1", completed: false },
@@ -15,12 +15,14 @@ const Todo = () => {
     { id: 3, text: "Sample Task 3", completed: true },
   ]);
   const [showHideTImer, setShowHideTimer] = useState(false);
+  const [showModal, setShowModal] = useState(false);
   const handleAddTask = () => {
     const newTaskId = tododata.length + 1;
     settododata([...tododata, newTaskId]);
   };
   const handleDeleteTask = (id) => {
-    settododata(tododata.filter((taskId) => taskId !== id));
+    settododata(tododata.filter((taskId) => taskId.id !== id));
+    debugger;
     setShowHideTimer(true);
     setTimeout(() => {
       setShowHideTimer(false);
@@ -49,15 +51,6 @@ const Todo = () => {
                       id={`c${task.id}`}
                       className="h-[26px] w-[26px] accent-[#6C63FF] cursor-pointer"
                       checked={task.completed}
-                      onChange={() =>
-                        setTododata((prev) =>
-                          prev.map((t) =>
-                            t.id === task.id
-                              ? { ...t, completed: !t.completed }
-                              : t
-                          )
-                        )
-                      }
                     />
                     <label
                       htmlFor={`c${task.id}`}
@@ -96,11 +89,16 @@ const Todo = () => {
             </div>
           )}
         </div>
-        <div className="rounded-full bg-[#6C63FF] shadow-[0_0_4px_0_#6C63FF] border-2 border-transparent hover:border-[#6C63FF] hover:bg-[#534CC2] text-white h-[50px] w-[50px] flex justify-center items-center absolute bottom-[32px] right-[10px] cursor-pointer">
+        <div
+          className="z-10 rounded-full bg-[#6C63FF] shadow-[0_0_4px_0_#6C63FF] border-2 border-transparent hover:border-[#6C63FF] hover:bg-[#534CC2] text-white h-[50px] w-[50px] flex justify-center items-center absolute bottom-[32px] right-[10px] cursor-pointer"
+          onClick={() => setShowModal(true)}
+        >
           <GoPlus className="h-[24px] w-[24px]" />
         </div>
         {/* show counter */}
         {showHideTImer && <UndoButton />}
+        {/* add todo modal */}
+        {showModal && <AddModal closeModal={() => setShowModal(false)} />}
       </div>
     </>
   );

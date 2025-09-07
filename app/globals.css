@@ -61,3 +61,8 @@ body {
     transform: scaleY(0);
   }
 }
+.website-one-container {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 1rem;
+}
