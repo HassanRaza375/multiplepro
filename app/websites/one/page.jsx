@@ -1,9 +1,13 @@
 import React from "react";
-
+import HeroSectionOne from "@/app/components/websites/HeroSectionOne";
+import CustomersLogos from "@/app/components/websites/CustomersLogos";
+import Products from "@/app/components/websites/Products";
 const websiteOne = () => {
   return (
     <>
-      <div className="website-one-container">d</div>
+      <HeroSectionOne />
+      <CustomersLogos />
+      <Products />
     </>
   );
 };
